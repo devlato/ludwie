@@ -15,7 +15,11 @@ same goes for Ubuntu: the workflows run on `ubuntu-24.04`, the image the Linux r
 CI's Linux jobs run on ludwie's own runner, a machine on Ubuntu 24.04 with the label `ludwie-linux` that keeps its
 build between jobs; they wait in a queue while it is busy. On every pull request it also checks the Windows build
 (`windows build, checked on linux`, through MinGW). The tests on macOS and Windows, and the Intel Mac build, run on
-GitHub's machines, which cost money a minute on a private repository.
+GitHub's machines, which cost money a minute on a private repository. There the whole suite runs when CI is started
+by hand, on a release branch, and when a change touches platform code (the job `what the tests cover` says which);
+otherwise every test but the whole-song renders listed in `.config/linux-only-tests.txt`, which reach nothing that
+differs by system and run on Linux. A test that fails on macOS or Windows goes into `.config/platform-watch.txt`
+until its fix merges: it then runs on every system in every pull request.
 
 `rust-version` in `Cargo.toml` is the oldest Rust the workspace builds with: 1.96 too, because 1.95 cannot infer
 some of the types in `ludwie`. The `msrv` job in CI checks it.
