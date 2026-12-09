@@ -12,6 +12,11 @@ change under you. Moving to a newer Rust is a pull request of its own, with what
 same goes for Ubuntu: the workflows run on `ubuntu-24.04`, the image the Linux releases are built on, and not on
 `ubuntu-latest`, which GitHub moves to each new release.
 
+CI's Linux jobs run on ludwie's own runner, a machine on Ubuntu 24.04 with the label `ludwie-linux` that keeps its
+build between jobs; they wait in a queue while it is busy. On every pull request it also checks the Windows build
+(`windows build, checked on linux`, through MinGW). The tests on macOS and Windows, and the Intel Mac build, run on
+GitHub's machines, which cost money a minute on a private repository.
+
 `rust-version` in `Cargo.toml` is the oldest Rust the workspace builds with: 1.96 too, because 1.95 cannot infer
 some of the types in `ludwie`. The `msrv` job in CI checks it.
 
