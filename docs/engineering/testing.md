@@ -29,7 +29,7 @@ One kind at a time:
 | `cargo test -p ludwie-packs` | the packs' unit tests and the offline pack test |
 | `cargo test -p ludwie-packs -- --ignored` | the network test: real downloads |
 | `cargo test -p ludwie-decode` | the decoder |
-| `cargo test -p ludwie-macos` | on a Mac, the files read from an "open documents" event as the Finder sends it |
+| `cargo test -p ludwie-os` | what differs by system, on the system you run it on: the files read from an "open documents" event as the Finder sends it, the window's buttons and title bar, where settings are kept, finding the program on a port and stopping it, an update taking an install's place, the system's own encoders (Apple Lossless back to the same samples on a Mac) |
 | `LUDWIE_INTENT_MODEL=PATH cargo test -p ludwie-intent -- --nocapture` | the command palette's search: word pieces, the model's file, the index, the ranking; and, with `PATH` the model (ludwie's own file of it, `potion-base-8M.clde` in ludwie's cache once the palette has been used, or a folder holding Model2Vec's `model.safetensors` and `vocab.txt`), the evals: the phrasings people use for each action, one set the ranking was tuned on and two held out, and the ways people ask to go back to a change among a song's history (`tests/history.rs`), with phrasings held out that share few words with it; each phrasing missed said |
 | `LUDWIE_NEEDLE_MODEL=PATH LUDWIE_NEEDLE_ADAPTERS=crates/ludwie-intent/data/needle-adapters.safetensors cargo test --release -p ludwie-intent --test asks --test needle -- --nocapture` | the request model ([0014](../design/0014-request-model.md)), with `PATH` Needle 3's `needle3.cact` (in ludwie's cache once the palette has read a request with it): ludwie's step of it against needle-core's, a request read after another as on a fresh model, and the taught model on every example, alone and after the readings, and on requests that ask no change; `LUDWIE_NEEDLE_SET=later` reads the newest examples only |
 | `LUDWIE_WHISTLE_CLIPS=DIR cargo test --release -p ludwie-session --test hearing -- --nocapture` | what is said to the palette, heard as the palette hears it ([0015](../design/0015-spoken-requests.md)): every WAV file in `DIR` beside the words said in it (`<name>.txt`, empty for silence), each heard and its words put right, and the words missed counted, at most one in five. The speech model comes from ludwie's cache (`LUDWIE_HOME`), and downloads there when it is not in it |
@@ -216,10 +216,12 @@ workload as much. The job's summary has the table of counts. On a Mac, where Val
 
 ## The rest of CI
 
-The tests run on Linux and macOS, and on Windows without the ears as an experimental job that reports without
-blocking. Besides them, every pull request checks: formatting; clippy on the workspace, on the studio for
-`wasm32-unknown-unknown`, and on the builds that leave features out; that the Intel Mac release target compiles;
-that the web studio builds with trunk; that the workspace builds on the minimum supported Rust version
+The tests run on Linux. On macOS and Windows, the merge queue runs the tests of `ludwie-os`, the code that differs by
+system, checks the Intel Mac release target, and builds the whole app when what it is built from changes
+([Code that differs by system](../contributing/platforms.md)). Besides the tests, every pull request checks:
+formatting; clippy on the workspace, on the studio for `wasm32-unknown-unknown`, and on the builds that leave features
+out; that code that differs by system is in `ludwie-os` (`cargo xtask os`); that the Windows build compiles, through
+MinGW; that the web studio builds with trunk; that the workspace builds on the minimum supported Rust version
 (`rust-version` in `Cargo.toml`); `cargo deny` (licences, advisories, sources); spelling with typos; that the book
 builds and its examples run; that the benchmarks build; the workflows and install scripts pass actionlint, shellcheck
 and PSScriptAnalyzer; and the website builds, its internal links resolve (lychee, with the book at `/docs/`), and it
