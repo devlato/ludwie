@@ -12,14 +12,14 @@ Apple could not verify “ludwie” is free of malware that may harm your Mac or
 
 macOS says this about an app downloaded in a browser that Apple has not notarized: a release older than 0.8.0, or a
 build of your own. The releases since are notarized and open straight away, so downloading the
-[latest](https://github.com/devlato/claudius/releases/latest) is the simplest answer. The app itself is fine; it is
+[latest](https://github.com/devlato/ludwie/releases/latest) is the simplest answer. The app itself is fine; it is
 the check. Otherwise, either:
 
 - install it from Terminal instead, which gives an app macOS opens straight away, because it checks only what a
   browser downloads:
 
   ```sh
-  curl -fsSL https://github.com/devlato/claudius/releases/latest/download/install.sh | sh
+  curl -fsSL https://github.com/devlato/ludwie/releases/latest/download/install.sh | sh
   ```
 
 - or click **Done**, open **System Settings**, **Privacy & Security**, scroll down to the line about ludwie, click

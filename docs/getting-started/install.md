@@ -3,13 +3,13 @@
 ## The Mac app
 
 Download ludwie for your Mac from the [website](https://ludwie.com/#install), or the disk image from the
-[latest release](https://github.com/devlato/claudius/releases/latest): `ludwie-<version>-aarch64-apple-darwin.dmg`
+[latest release](https://github.com/devlato/ludwie/releases/latest): `ludwie-<version>-aarch64-apple-darwin.dmg`
 for Apple silicon, `ludwie-<version>-x86_64-apple-darwin.dmg` for Intel (the Apple menu, **About This Mac**, says
 which you have). Open it, and drag **ludwie** onto **Applications**, as the window shows. It runs on macOS 11 or
 later, and opening it opens [the studio](studio.md).
 
 The app is signed with ludwie's Developer ID and notarized by Apple (every release since 0.8.0), so macOS opens it
-as it opens any app. In Terminal, `curl -fsSL https://github.com/devlato/claudius/releases/latest/download/install.sh |
+as it opens any app. In Terminal, `curl -fsSL https://github.com/devlato/ludwie/releases/latest/download/install.sh |
 sh` installs the same app ([the command line](#the-command-line-macos-and-linux)).
 
 The first time the studio starts, it downloads its listening models by itself and offers to download the sample
@@ -31,7 +31,7 @@ and later). Each puts the programs in `/usr/bin`, the web studio in `/usr/share/
 your desktop's app menu, which opens the studio. Your file manager then opens a `.ludwie` project with ludwie, and
 shows one that carries a cover by its cover ([`ludwie thumbnail`](../guide/cli.md#ludwie-thumbnail)). Download the
 one for your system from the [latest
-release](https://github.com/devlato/claudius/releases/latest):
+release](https://github.com/devlato/ludwie/releases/latest):
 
 ```sh
 sudo apt install ./ludwie-<version>-x86_64-unknown-linux-gnu.deb    # Debian, Ubuntu
@@ -45,7 +45,7 @@ lofi`. It needs FUSE to run, as every AppImage does, and ALSA for the studio's s
 ## The command line: macOS and Linux
 
 ```sh
-curl -fsSL https://github.com/devlato/claudius/releases/latest/download/install.sh | sh
+curl -fsSL https://github.com/devlato/ludwie/releases/latest/download/install.sh | sh
 ```
 
 The script comes with every release, next to the archives, and is in the release's checksums. It downloads the
@@ -60,7 +60,7 @@ When you run it in a terminal, it offers to download the sounds and the ears str
 without being asked, pass `--yes`:
 
 ```sh
-curl -fsSL https://github.com/devlato/claudius/releases/latest/download/install.sh | sh -s -- --yes
+curl -fsSL https://github.com/devlato/ludwie/releases/latest/download/install.sh | sh -s -- --yes
 ```
 
 Run as root, it installs the programs and leaves the downloads for later: the packs are archives from other sites,
@@ -75,7 +75,7 @@ installs a specific release.
 Windows is a preview: its build has no ears yet, so verdicts use meters and music theory.
 
 Download `ludwie-<version>-x86_64-pc-windows-msvc.msi` from the [latest
-release](https://github.com/devlato/claudius/releases/latest) and run it. It needs no administrator: it installs
+release](https://github.com/devlato/ludwie/releases/latest) and run it. It needs no administrator: it installs
 ludwie for you in `%LOCALAPPDATA%\Programs\ludwie`, adds its programs to your `PATH`, and puts **ludwie** in the
 Start menu, which opens the studio. The installer is not signed yet, so SmartScreen may say *Windows protected your
 PC*: click **More info**, then **Run anyway**. Settings, Apps, removes it again.
@@ -83,7 +83,7 @@ PC*: click **More info**, then **Run anyway**. Settings, Apps, removes it again.
 Or install the programs only, in PowerShell:
 
 ```sh
-irm https://github.com/devlato/claudius/releases/latest/download/install.ps1 | iex
+irm https://github.com/devlato/ludwie/releases/latest/download/install.ps1 | iex
 ```
 
 ## The sounds and the ears

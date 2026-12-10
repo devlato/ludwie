@@ -15,8 +15,8 @@ description: >-
 
 | system | command |
 |---|---|
-| macOS (Apple silicon, Intel), Linux (x86_64, ARM64, glibc 2.38+) | `curl -fsSL https://github.com/devlato/claudius/releases/latest/download/install.sh \| sh` |
-| Windows (preview) | `irm https://github.com/devlato/claudius/releases/latest/download/install.ps1 \| iex` in PowerShell |
+| macOS (Apple silicon, Intel), Linux (x86_64, ARM64, glibc 2.38+) | `curl -fsSL https://github.com/devlato/ludwie/releases/latest/download/install.sh \| sh` |
+| Windows (preview) | `irm https://github.com/devlato/ludwie/releases/latest/download/install.ps1 \| iex` in PowerShell |
 | from source, with a Rust toolchain | `cargo install --locked --path crates/ludwie-cli` and `--path crates/ludwie-packs` in a clone |
 
 `ludwie update` installs the latest release the way ludwie was installed (the studio offers it too). The

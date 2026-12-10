@@ -30,7 +30,7 @@ program** to `/Applications/ludwie.app/Contents/MacOS/ludwie` (`/plugin configur
 Code offers the plugin's new version after each release.
 
 On a Mac, Claude Desktop installs ludwie as an extension: download `ludwie-<version>.mcpb` from the
-[latest release](https://github.com/devlato/claudius/releases/latest), open it, and click **Install**. It starts the
+[latest release](https://github.com/devlato/ludwie/releases/latest), open it, and click **Install**. It starts the
 ludwie app, so install the app first; its **ludwie program** setting says where the app is, Applications unless
 you change it. An extension carries no skills: upload the zips that **Connect an assistant** in the studio writes
 (or `ludwie skills --out <folder>`) in Claude's settings, under Capabilities.
