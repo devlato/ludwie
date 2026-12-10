@@ -81,8 +81,8 @@ decided in the run's notices.
 
 | run | Linux (ludwie's own runner) | macOS and Windows |
 |---|---|---|
-| a pull request | everything: formatting, clippy and `cargo xtask os`, every test, the Windows build through MinGW, the web studio, the docs, the site, the browser tests | nothing |
-| the merge queue | the same | `ludwie-os`'s clippy, tests and doctests, and the Intel Mac check, when the change touches `ludwie-os` or what the app is built from; the whole app, built as the release builds it, when it touches what the app is built from |
+| a pull request, once `/ci` is commented on it | everything: formatting, clippy and `cargo xtask os`, every test, the Windows build through MinGW, the web studio, the docs, the site, the browser tests | nothing |
+| the merge queue | the same | `ludwie-os`'s clippy, tests and doctests, and the Intel Mac check, when the change touches `ludwie-os` or what the app is built from; the whole app, built as the release builds it, when it touches what the app is built from; the packages and the updater (`packages.yml`, `updates.yml`), when it touches how ludwie is packaged or updates itself |
 | a push to main | the same | the whole app when what it is built from changed, which saves the build cache the merge queue then starts from |
 | a release branch, or CI started by hand | the same | all of the above, whatever changed |
 

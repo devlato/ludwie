@@ -76,8 +76,9 @@ Every pull request is read for these. Pre-empting them in the description saves 
 ## Reviewing
 
 Review the change, not the person: say what you would do instead and why, and separate what must change from what you
-would merely prefer. Approve when the checklist holds; small follow-ups can be issues. A maintainer merges with squash,
-using the pull request's title, once CI's `ci ok` passes.
+would merely prefer. Approve when the checklist holds; small follow-ups can be issues. CI starts when someone comments `/ci` on
+the pull request, and a maintainer merges with squash, using the pull request's title, once CI's `ci ok` passes on its
+newest commit.
 
 When you review a pull request written with an AI agent, review it like any other: the author is responsible for it,
 and [Working with AI agents](agents.md) describes what is expected.

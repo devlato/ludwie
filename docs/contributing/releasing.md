@@ -63,9 +63,8 @@ When it is a version, the workflow starts `release-pr.yml` with it (step 1 below
 PR, waits until GitHub has merged it once *ci ok* passes (about half an hour), and starts `release.yml`, which
 publishes the release (step 4). It does all of that with its own `GITHUB_TOKEN`. GitHub starts no workflow for what that
 token does, except a dispatch, so the merge alone would not start `release.yml`, and the workflow starts it itself.
-The runs the release PR does start wait for someone to approve them, as an outside contributor's do (the bot is one
-to the repository's approval of workflows), and a waiting run of CI hides the *ci ok* of the one dispatched from the
-PR's checks, so that the PR would never merge: the workflow approves them as they come.
+The run the release PR does start, the check of its title, waits for someone to approve it, as an outside
+contributor's does (the bot is one to the repository's approval of workflows): the workflow approves it as it comes.
 
 - `gh workflow run daily-release.yml -f dry_run=true` says what it would release, and releases nothing.
 - A release PR an earlier day left open (its checks failed, or the merge queue did not merge it) is closed, and the
@@ -97,12 +96,14 @@ them again. Releasing by hand, below, works the same with or without them.
    `release/v0.5.0` through GitHub's API, so that GitHub signs the commit (`main` accepts only signed commits), and
    opens the PR **release: v0.5.0**, with the notes in its description.
 
-2. **Let CI run.** GitHub starts no workflows for a pull request opened with a workflow's own `GITHUB_TOKEN`, so the
-   workflow starts CI on the release branch itself (`gh workflow run ci.yml --ref release/v0.5.0`); the checks show
-   on the PR as usual. If they are missing, run that command yourself. Runs on the PR that wait for approval
-   (*Approve and run* on their page, or `gh api -X POST repos/devlato/claudius/actions/runs/<id>/approve`) hide its
-   checks until they are approved, which the daily release does itself. With the optional `RELEASE_TOKEN` secret (see
-   below) the PR is opened with that token instead and starts its checks like any other.
+2. **Let CI run.** The workflow starts CI on the release branch itself (`gh workflow run ci.yml --ref
+   release/v0.5.0`), as a `/ci` comment does on any other pull request, and on a release branch CI checks everything,
+   macOS and Windows included. The PR shows the run as one check, *ci ok*, which links to the run and its jobs. If it
+   is missing, run that command yourself.
+   The check of the PR's title waits for approval (*Approve and run* on its page, or
+   `gh api -X POST repos/ludwieapp/ludwie/actions/runs/<id>/approve`), which the daily release gives itself. With the
+   optional `RELEASE_TOKEN` secret (see below) the PR is opened with that token instead, and the title check needs no
+   approval.
 
 3. **Read the notes, then merge.** To reword them, edit `CHANGELOG.md` on the release branch. Merge the PR once
    *ci ok* passes.
@@ -233,7 +234,7 @@ wherever the site is served.
 | `CLOUDFLARE_API_TOKEN` | `site` | `site.yml` | the site is built but not deployed (a notice says so) |
 | `CLOUDFLARE_ACCOUNT_ID` | `site` | `site.yml` | the same |
 | `HOMEBREW_TAP_TOKEN` | `release` | `release.yml` | the Homebrew formula is not updated |
-| `RELEASE_TOKEN` (optional) | `release-pr` | `release-pr.yml` | the workflow opens the release PR with its own token and starts CI itself |
+| `RELEASE_TOKEN` (optional) | `release-pr` | `release-pr.yml` | the workflow opens the release PR with its own token, and the check of its title waits for approval |
 | `MACOS_CERTIFICATE`, `MACOS_CERTIFICATE_PASSWORD` | `release` | `release.yml` | the Mac app is signed ad hoc, and macOS asks before opening it |
 | `MACOS_NOTARY_KEY`, `MACOS_NOTARY_KEY_ID`, `MACOS_NOTARY_ISSUER` | `release` | `release.yml` | the Mac app is signed but not notarized, so macOS still asks |
 

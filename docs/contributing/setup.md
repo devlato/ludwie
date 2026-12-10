@@ -12,15 +12,23 @@ change under you. Moving to a newer Rust is a pull request of its own, with what
 same goes for Ubuntu: the workflows run on `ubuntu-24.04`, the image the Linux releases are built on, and not on
 `ubuntu-latest`, which GitHub moves to each new release.
 
+A pull request's checks start when it is ready, not on each push: a comment `/ci` on it, from someone who can write
+to the repository, starts CI on its branch as the branch is then (`ci-request.yml`). So push all of a change first,
+then comment `/ci`. The pull request shows that run as one check, `ci ok`: pending while it runs, then its result,
+with a link to the run, which lists every job. A pull request can merge only once `ci ok` has passed on its newest commit, so a push after `/ci`
+needs `/ci` again; if CI never ran on it, or did not pass, it cannot merge. The merge queue then checks it again on
+top of `main`, with the macOS and Windows checks below, and builds the packages and runs the updater on each system
+when the change touches how ludwie is packaged or updates itself (`packages.yml`, `updates.yml`).
+
 CI's Linux jobs run on ludwie's own runner, a machine on Ubuntu 24.04 with the label `ludwie-linux` that keeps its
 build between jobs; they wait in a queue while it is busy. Nearly all of them do, `ci ok` and the checks of the
-title, the security scans, the weekly fuzzing and a pull request's build of the site included. The own runner keeps
-what earlier jobs left, so GitHub's fresh Linux machines do what must not meet that: the releases, the site that is
-deployed, and the check against the list of personal details, which is a secret. They run every test, and on every pull request they also
-check the Windows build (`windows build, checked on linux`, through MinGW). GitHub's macOS and Windows machines, which
-cost money a minute on a private repository, test what differs by system, the crate `ludwie-os`, in the merge queue,
-and build the whole app there when what it is built from changes. [Code that differs by system](platforms.md) says
-what runs where, and where such code goes.
+title, the security scans and the weekly fuzzing included. The own runner keeps what earlier jobs left, so GitHub's
+fresh Linux machines do what must not meet that: the releases, the site that is deployed, and the check against the
+list of personal details, which is a secret. They run every test, and in every pull request's checks they also check
+the Windows build (`windows build, checked on linux`, through MinGW). GitHub's macOS and Windows machines, which cost
+money a minute on a private repository, test what differs by system, the crate `ludwie-os`, in the merge queue, and
+build the whole app there when what it is built from changes. [Code that differs by system](platforms.md) says what
+runs where, and where such code goes.
 
 `rust-version` in `Cargo.toml` is the oldest Rust the workspace builds with: 1.96 too, because 1.95 cannot infer
 some of the types in `ludwie`. The `msrv` job in CI checks it.
