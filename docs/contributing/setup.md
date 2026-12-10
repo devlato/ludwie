@@ -13,7 +13,10 @@ same goes for Ubuntu: the workflows run on `ubuntu-24.04`, the image the Linux r
 `ubuntu-latest`, which GitHub moves to each new release.
 
 CI's Linux jobs run on ludwie's own runner, a machine on Ubuntu 24.04 with the label `ludwie-linux` that keeps its
-build between jobs; they wait in a queue while it is busy. They run every test, and on every pull request they also
+build between jobs; they wait in a queue while it is busy. Nearly all of them do, `ci ok` and the checks of the
+title, the security scans, the weekly fuzzing and a pull request's build of the site included. The own runner keeps
+what earlier jobs left, so GitHub's fresh Linux machines do what must not meet that: the releases, the site that is
+deployed, and the check against the list of personal details, which is a secret. They run every test, and on every pull request they also
 check the Windows build (`windows build, checked on linux`, through MinGW). GitHub's macOS and Windows machines, which
 cost money a minute on a private repository, test what differs by system, the crate `ludwie-os`, in the merge queue,
 and build the whole app there when what it is built from changes. [Code that differs by system](platforms.md) says
