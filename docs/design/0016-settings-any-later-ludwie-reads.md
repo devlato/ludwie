@@ -4,8 +4,8 @@ Status: accepted
 
 ## Context
 
-ludwie is released every day that it changes, and people update when they update: one day later, or a year and
-three hundred versions later. Either way, what they set should still be set. Before 0.6 the settings were kept as each
+ludwie is released twice a week when it changes, and people update when they update: a few days later, or a year and
+a hundred versions later. Either way, what they set should still be set. Before 0.6 the settings were kept as each
 version's own structs. The studio kept its settings as RON under eframe's key, and the server kept the voice a pitch
 check heard as JSON, each read as a whole. A field a later version renamed, or one of a type it changed, made the
 whole file unreadable, and every setting in it went back to its default.

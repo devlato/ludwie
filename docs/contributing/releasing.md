@@ -46,11 +46,13 @@ Anything worth more than a line (what a release is about, how to update scripts 
 `## [Unreleased]` in `CHANGELOG.md`, in the pull request that makes the change. The release keeps it at the top of
 its section and adds the generated entries under the headings of the same name.
 
-## Every day
+## Twice a week
 
-ludwie releases itself every day that `main` has something to release. At 16:17 UTC (03:17 in Sydney in summer),
-`daily-release.yml` asks `cargo xtask release next` what the commits since the last release tag call for, from their
-titles, by the rules of [Versions](#versions):
+ludwie releases itself twice a week when `main` has something to release. At 16:17 UTC on Tuesdays and Fridays (03:17
+on Wednesdays and Saturdays in Sydney in summer), `daily-release.yml` asks `cargo xtask release next` what the commits
+since the last release tag call for, from their titles, by the rules of [Versions](#versions). Twice a week rather than
+every day: each release builds ludwie and checks it on macOS and Windows, on GitHub's machines, and twice a week keeps
+that within the minutes the month includes.
 
 | since the last release | releases |
 |---|---|
@@ -67,14 +69,14 @@ The run the release PR does start, the check of its title, waits for someone to 
 contributor's does (the bot is one to the repository's approval of workflows): the workflow approves it as it comes.
 
 - `gh workflow run daily-release.yml -f dry_run=true` says what it would release, and releases nothing.
-- A release PR an earlier day left open (its checks failed, or the merge queue did not merge it) is closed, and the
-  day's release starts from `main` as it is.
-  One opened in the last 20 hours may be someone's release by hand, so the day's release waits for it instead.
-- When the version on `main` has its section in `CHANGELOG.md` but no release (its `release.yml` failed), the day's
-  run starts `release.yml` again, and nothing new goes out until that version has.
-- A failed day says why in its run, and GitHub emails it, as any failed workflow.
+- A release PR an earlier run left open (its checks failed, or the merge queue did not merge it) is closed, and this
+  run's release starts from `main` as it is.
+  One opened in the last 20 hours may be someone's release by hand, so this run's release waits for it instead.
+- When the version on `main` has its section in `CHANGELOG.md` but no release (its `release.yml` failed), the run
+  starts `release.yml` again, and nothing new goes out until that version has.
+- A failed run says why, and GitHub emails it, as any failed workflow.
 
-`gh workflow disable daily-release.yml` stops the daily releases, and `gh workflow enable daily-release.yml` starts
+`gh workflow disable daily-release.yml` stops the scheduled releases, and `gh workflow enable daily-release.yml` starts
 them again. Releasing by hand, below, works the same with or without them.
 
 ## Making a release
@@ -97,11 +99,14 @@ them again. Releasing by hand, below, works the same with or without them.
    opens the PR **release: v0.5.0**, with the notes in its description.
 
 2. **Let CI run.** The workflow starts CI on the release branch itself (`gh workflow run ci.yml --ref
-   release/v0.5.0`), as a `/ci` comment does on any other pull request, and on a release branch CI checks everything,
-   macOS and Windows included. The PR shows the run as one check, *ci ok*, which links to the run and its jobs. If it
-   is missing, run that command yourself.
+   release/v0.5.0`), as a `/ci` comment does on any other pull request. On a release branch CI runs its Linux checks
+   and the updater check, and leaves the rest of macOS and Windows to the merge queue: a release changes `Cargo.toml`
+   and the plugin's manifest, so the merge queue tests the release on macOS and Windows, builds the whole app there and
+   checks the packages, once, on the code that merges, rather than once on the release branch and again in the queue.
+   The PR shows the run as one check, *ci ok*, which links to the run and its jobs. If it is missing, run that command
+   yourself.
    The check of the PR's title waits for approval (*Approve and run* on its page, or
-   `gh api -X POST repos/ludwieapp/ludwie/actions/runs/<id>/approve`), which the daily release gives itself. With the
+   `gh api -X POST repos/ludwieapp/ludwie/actions/runs/<id>/approve`), which the scheduled release gives itself. With the
    optional `RELEASE_TOKEN` secret (see below) the PR is opened with that token instead, and the title check needs no
    approval.
 
@@ -306,7 +311,7 @@ window on macOS (Apple silicon and Intel) and Linux; on Intel Macs its caveats s
 **A build failed.** Nothing was published and no tag exists. Fix the cause in a normal pull request, then start
 the release again by hand: `gh workflow run release.yml`. It builds `main` as it is then, so the release includes
 the fix. (The workflow starts by itself only for changes to `Cargo.toml` or `CHANGELOG.md`, and the
-[daily release](#every-day) starts it again the next day.)
+[scheduled release](#twice-a-week) starts it again on its next run.)
 
 **Publishing failed halfway.** A draft release may be left over; the next run of `release.yml` deletes it and
 publishes again.
