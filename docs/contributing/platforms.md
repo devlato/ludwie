@@ -86,9 +86,10 @@ decided in the run's notices.
 | a push to main | the same | the whole app when what it is built from changed, which saves the build cache the merge queue then starts from; nothing when the merge queue built the same commit from caches that matched it exactly (a release, a change to a build script), since building it again would test the same code and save no new cache |
 | a release branch, or CI started by hand | the same | all of the above, whatever changed |
 
-What the app is built from: `Cargo.toml`, `Cargo.lock` and `build.rs` in any folder, `.cargo/`, `rust-toolchain.toml`,
-`.github/workflows/platform.yml` (the macOS and Windows jobs, which `ci.yml` calls) and `.github/actions/`. A change
-to `ci.yml` alone, which holds the Linux jobs, builds nothing on macOS and Windows.
+What the app is built from: `Cargo.toml`, `Cargo.lock` and `build.rs` in any folder but `infra/`, `.cargo/`,
+`rust-toolchain.toml`, `.github/workflows/platform.yml` (the macOS and Windows jobs, which `ci.yml` calls) and
+`.github/actions/`. A change to `ci.yml` alone, which holds the Linux jobs, builds nothing on macOS and Windows, and
+nor does a change in `infra/`, whose projects each have a workspace and a lockfile of their own.
 
 ## What this leaves out
 
