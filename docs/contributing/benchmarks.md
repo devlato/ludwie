@@ -125,3 +125,12 @@ results become the next baseline.
   yet by how much in a pop song.
 - **The analysis of sections and of where a cut falls**: the examples `eval_structure` (JamendoLyrics and SALAMI) and
   `eval_cuts` (JamendoLyrics), which print their measures.
+- **How much a beat changes, whatever kit plays it**: `cargo run --release -p ludwie --example eval_beat_change --
+  items gmd info.csv DIR gmd.jsonl` takes the beats in 4/4 of the Groove MIDI Dataset's test split (drummers' own
+  performances, CC BY 4.0), and `items egmd` the Expanded Groove MIDI Dataset's recordings of them, each on 43 kits.
+  `--items gmd.jsonl` plays each performance on three of ludwie's kits, with its notes as played and changed in a
+  quarter and in half of its bars, and hears each as the studio hears a recording; `--items egmd.jsonl` hears the
+  recordings as they are. `summary LINES --set S|R --measure now` then writes a line for `bench compare` for each
+  performance: how much the measure moves from kit to kit (what a change to it is made to lower), and how far it is
+  from the same measure of the notes (a guard), sliced by style and drummer. Tune on the train and validation splits;
+  the test split confirms.

@@ -129,6 +129,14 @@ uses it.
   instrumentals of the Free Music Archive (Defferrard, Benzi, Vandergheynst & Bresson (2017), "FMA: A Dataset for Music
   Analysis", ISMIR 2017: [arXiv:1612.01840](https://arxiv.org/abs/1612.01840)), measure how cleanly the stems take a
   voice apart ([Benchmarks](contributing/benchmarks.md)).
+- Gillick, Roberts, Engel, Eck & Bamman (2019), "Learning to Groove with Inverse Sequence Transformations", ICML 2019:
+  [arXiv:1905.06118](https://arxiv.org/abs/1905.06118), and its Groove MIDI Dataset
+  ([CC BY 4.0](https://magenta.tensorflow.org/datasets/groove), Google LLC); Callender, Hawthorne & Engel (2020),
+  "Improving Perceptual Quality of Drum Transcription with the Expanded Groove MIDI Dataset":
+  [arXiv:2004.00188](https://arxiv.org/abs/2004.00188), and its Expanded Groove MIDI Dataset v1.0.0
+  ([CC BY 4.0](https://magenta.tensorflow.org/datasets/e-gmd), Google LLC). Drummers' own performances, played on
+  ludwie's kits and as recorded on 43 more, measure how well the analysis hears how much a beat changes from bar to
+  bar, whatever kit plays it ([Benchmarks](contributing/benchmarks.md)).
 
 ### Sampling a recording
 
