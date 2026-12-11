@@ -159,7 +159,9 @@ trunk rejects the common `NO_COLOR=1`; `cargo xtask web` sets it for you.)
 
 `cargo xtask ci` runs what every pull request has to pass first: `cargo fmt --check`, clippy with warnings as
 errors on every target, clippy and `cargo check` of the builds without the ears or the studio window, the tests,
-and the examples in the docs. CI runs more; when you changed the matching part, run it too:
+and the examples in the docs. It also runs `cargo xtask os` ([Platforms](platforms.md)) and `cargo xtask private`,
+which keeps the maintainers' notes in `docs/private` out of what is published. CI runs more; when you changed the
+matching part, run it too:
 
 | you changed | run |
 |---|---|
