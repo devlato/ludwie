@@ -83,7 +83,7 @@ decided in the run's notices.
 |---|---|---|
 | a pull request, once `/ci` is commented on it | everything: formatting, clippy and `cargo xtask os`, every test, the Windows build through MinGW, the web studio, the docs, the site, the browser tests | nothing |
 | the merge queue | the same | `ludwie-os`'s clippy, tests and doctests, and the Intel Mac check, when the change touches `ludwie-os` or what the app is built from; the whole app, built as the release builds it, when it touches what the app is built from; the packages and the updater (`packages.yml`, `updates.yml`), when it touches how ludwie is packaged or updates itself |
-| a push to main | the same | the whole app when what it is built from changed, which saves the build cache the merge queue then starts from |
+| a push to main | the same | the whole app when what it is built from changed, which saves the build cache the merge queue then starts from; nothing when the merge queue built the same commit from caches that matched it exactly (a release, a change to a build script), since building it again would test the same code and save no new cache |
 | a release branch, or CI started by hand | the same | all of the above, whatever changed |
 
 What the app is built from: `Cargo.toml`, `Cargo.lock` and `build.rs` in any folder, `.cargo/`, `rust-toolchain.toml`,
