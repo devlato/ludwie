@@ -359,9 +359,11 @@ measurement that fails on such an input says the same.
 - **A MIDI keyboard.** Web MIDI (`requestMIDIAccess`) gives the keyboards once the page may use them. Where the
   browser says it was allowed before (`permissions.query`), the window lists them without asking; otherwise it offers
   to ask. A message is stamped where it arrived (`timeStamp`, on the page's clock), however late the page handles
-  it; Chromium stamps a real keyboard's 0, so then `key_time` takes when the page heard it. `heard_at_stamp` puts it
-  where the song was heard then, from the output's reading (`getOutputTimestamp`: the context time the output was
-  playing, and when). `pair` makes the notes, as natively. The guide tone is an oscillator a key (`Voices`: a key
+  it: a page busy for seconds hears of the keys played meanwhile all at once, and each keeps where it was played.
+  `key_time` takes when the page heard it instead for a stamp of 0 (Chromium stamps a real keyboard's 0, so there a
+  key the page hears of late lands late), one from after then, or one from before the take began. `heard_at_stamp`
+  puts it where the song was heard then, from the output's reading (`getOutputTimestamp`: the context time the output
+  was playing, and when). `pair` makes the notes, as natively. The guide tone is an oscillator a key (`Voices`: a key
   pressed again starts over, sixteen at most). A CoreMIDI keyboard playing every half second, recorded in Chromium
   on a MacBook Pro, came out a beat apart to within 12 ms.
 
