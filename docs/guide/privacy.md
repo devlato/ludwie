@@ -1,6 +1,6 @@
 # Privacy and usage statistics
 
-ludwie runs on your computer and sends nothing about you or your music anywhere. It listens to the microphone only
+ludwie sends nothing about you or your music anywhere. It listens to the microphone only
 while the studio's Record window is open (its meter shows what the input hears), or while the command palette listens
 for what you say to it, after you click its microphone, in a browser once you have allowed the page to use it. It
 keeps the takes you record with your song, on your computer, and what you say to the palette nowhere: it is heard on
