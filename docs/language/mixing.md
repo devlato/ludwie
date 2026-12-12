@@ -61,6 +61,11 @@ The gain a track receives is *target of its role* + *genre offset* + *its level*
 limited to −40..+30 dB. `level` is therefore relative: `level: -4` on a pad puts it 4 dB under where a pad normally
 sits, whatever its sound or velocity. Two tracks with the same role and level play equally loud.
 
+To change a track's level through the song, end its chain with a `gain` whose `db` moves: `#{ fx: "gain", db:
+sections(0, #{ intro: -6 }) }` plays it 6 dB down in the intro. ludwie measures the track's loudness before such
+gains, so the sections they turn down stay down and the others stay at the role's level. A gain that moves anywhere
+else in the chain is part of the sound that ludwie measures, and so is a gain that does not move.
+
 ## Pan
 
 `pan` runs from −1 (left) through 0 to 1 (right) and works as a balance control: the far side is turned down and the

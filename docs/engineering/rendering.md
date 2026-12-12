@@ -79,8 +79,10 @@ its role's target goes in as it was made. After its inserts and its drive (a tan
 has one), each track's **active level** is measured: the 80th percentile of its momentary loudness (0.4 s blocks every 0.1 s) over the blocks where it
 is audible (above −50 LUFS). Momentary blocks hear each hit about as the ear does. A 3 s window would hear a clap on
 two and four with the silence between its hits, 3 to 4 dB under how loud its hits are, and an impact or a reverse
-crash 5 to 8 dB under, so a mix balanced on it played every sparse track louder than its target. The track is then
-scaled to:
+crash 5 to 8 dB under, so a mix balanced on it played every sparse track louder than its target. Gains that move
+(values by section, which the form turns into a curve, or a curve) as the last of its inserts are the track's level
+through the song: the level is measured before them, so that the levelling does not undo what they turn down. The
+track is then scaled to:
 
 ```text
 target = role target + genre's offset for the role (mix.levels) + the track's level_db
