@@ -131,18 +131,23 @@ rhythm repeats at four thirds or two thirds of the beat about as strongly as at 
 answer: of each tempo the tracker asks how well its grid lies on the onsets, its beats, eighths and sixteenths at the
 phase that suits each stretch of 16 beats, weighted 1, ½ and ¼, against the envelope's mean (`salience`). A tempo a
 third or a quarter off the music's puts most of its grid between the onsets; one at twice or half of it lies on them
-nearly as well as the music's own. Of the tempos whose grid lies within 5 % of the best one's (25 % when the drums are
-heard apart from the rest), it keeps the one nearest the tempos songs are played at, a prior centred on 110 BPM (or
-on the middle of the range a genre gives) with a spread of 0.6 octave, whose kit plays a backbeat (`backbeat`): in a
-cycle of two beats, the snares on the second and the kicks on the first, less the snares on the first and the kicks
-on the second, from the drum hits heard ([below](#hearing-drums)). A kick on one and a snare on two and four give most;
-at twice the tempo the snare falls with the kick, at half of it between the beats. With the drums apart (the ears'
-stems), the backbeat counts for much (`e^(3·backbeat)`), and it is what keeps a slow song from being heard at twice its
-tempo; in a whole mix, where a chord or a bass note is heard as a hit as often as a drum, for little (`e^(0.5·backbeat)`).
-On ludwie's own renders of 14 genres from R&B at 62 BPM to drum and bass at 175, three songs each, the whole mix is
-heard at its tempo 34 times in 42 where it was 21, and the drums apart 38 times; on 20 other genres, two songs each,
-31 in 40 against 26 for the mix, with three tempos a third or more off rather than seven, and 31 for the drums apart
-as before. What it still hears at twice or half are the songs listeners differ on too: R&B and reggae under 80 BPM at
+nearly as well as the music's own. In a whole mix, of the tempos whose grid lies within 5 % of the best one's, it keeps
+the one nearest the tempos songs are played at, a prior centred on 110 BPM (or on the middle of the range a genre
+gives) with a spread of 0.6 octave, whose kit plays a backbeat (`backbeat`): in a cycle of two beats, the snares on the
+second and the kicks on the first, less the snares on the first and the kicks on the second, from the drum hits heard
+([below](#hearing-drums)). A kick on one and a snare on two and four give most; at twice the tempo the snare falls with
+the kick, at half of it between the beats. In a whole mix, where a chord or a bass note is heard as a hit as often as a
+drum, the backbeat counts for little (`e^(0.5·backbeat)`). With the drums apart (the ears' stems), the tracker keeps
+the tempo whose grid lies on them best, and only its octave moves: to half or twice it, where that grid lies within
+25 % of the best one's, by the same prior and the backbeat, which counts for much there (`e^(3·backbeat)`) and keeps a
+slow song from being heard at twice its tempo. A grid a fourth or a fifth off the best one's lies clearly worse on a
+kit heard apart, and when it could compete within that quarter too, the prior and the backbeat chose it too often (128
+BPM for a recording that keeps 160, 104 for one that keeps 78). On the drum stems of 328 real songs of the Free Music
+Archive that the tuning never saw, the tempo is now right (the Echo Nest's tempo, half or twice it) for 246 where it
+was for 200, and on 484 loops of the Freesound Loop Dataset for 368 where it was for 349 (285 where it was 274 at the
+very tempo people gave). On ludwie's own renders of 14 genres from R&B at 62 BPM to drum and bass at 175, three songs
+each, the whole mix is heard at its tempo 34 times in 42 where it was 21; on 20 other genres, two songs each, 31 in 40
+where it was 26, with three tempos a third or more off rather than seven. What it still hears at twice or half are the songs listeners differ on too: R&B and reggae under 80 BPM at
 twice, the trap and drill family at 70, where their snare on the third beat is a backbeat. In a whole mix the
 dynamic programming lets a beat last 0.9 to 1.1 of the tempo's: a band strays a few percent from its tempo and comes
 back, which fits, while the looser range a kit heard apart still has (half to twice) followed a syncopated riff or bass

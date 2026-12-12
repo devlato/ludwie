@@ -192,6 +192,10 @@ uses it.
 - Ramires, Font, Bogdanov et al. (2020), "The Freesound Loop Dataset and annotation tool", ISMIR 2020:
   [doi:10.5281/zenodo.3967852](https://doi.org/10.5281/zenodo.3967852). Its loops, under the licences their makers chose,
   with the tempos people annotated, measure how ludwie hears a loop's tempo and where its bars fall.
+- Defferrard, Benzi, Vandergheynst & Bresson (2017), "FMA: A Dataset for Music Analysis", ISMIR 2017:
+  [arXiv:1612.01840](https://arxiv.org/abs/1612.01840). Its songs under licences that allow commercial use, with the
+  tempo the Echo Nest heard in each (from its metadata), measure how ludwie hears a song's tempo with its drums apart
+  ([Benchmarks](contributing/benchmarks.md)).
 - McFee et al. (2015), "librosa: Audio and Music Signal Analysis in Python", SciPy 2015:
   [doi:10.25080/Majora-7b98e3ed-003](https://doi.org/10.25080/Majora-7b98e3ed-003). Its beat tracker hears the songs of
   MTG-Jamendo apart from ludwie, as the reference the beat benchmark measures ludwie's bars against.
