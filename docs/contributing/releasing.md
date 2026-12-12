@@ -255,13 +255,13 @@ wherever the site is served.
 | `CLOUDFLARE_API_TOKEN` | `site` | `site.yml` | the site is built but not deployed (a notice says so) |
 | `CLOUDFLARE_ACCOUNT_ID` | `site` | `site.yml` | the same |
 | `HOMEBREW_TAP_TOKEN` | `release` | `release.yml` | the Homebrew formula is not updated |
-| `RELEASE_TOKEN` (optional) | `release-pr` | `release-pr.yml` | the workflow opens the release PR with its own token, and the check of its title waits for approval |
+| `RELEASE_TOKEN` (optional) | `release-pr` | `release-pr.yml` | the workflow opens the release PR with its own token, which it may do only where workflows may open pull requests, and the check of its title waits for approval |
 | `MACOS_CERTIFICATE`, `MACOS_CERTIFICATE_PASSWORD` | `release` | `release.yml` | the Mac app is signed ad hoc, and macOS asks before opening it |
 | `MACOS_NOTARY_KEY`, `MACOS_NOTARY_KEY_ID`, `MACOS_NOTARY_ISSUER` | `release` | `release.yml` | the Mac app is signed but not notarized, so macOS still asks |
 
 Each secret lives in an environment, not in the repository, so it reaches only the job that needs it, and only when
 that job runs on `main` (or, for `release`, a hotfix branch): a workflow pushed to some other branch cannot read it.
-Set each one with `gh secret set <NAME> --repo devlato/claudius --env <environment>`, which reads the value from
+Set each one with `gh secret set <NAME> --repo ludwieapp/ludwie --env <environment>`, which reads the value from
 standard input.
 
 **Cloudflare.** In the Cloudflare dashboard, *My Profile*, *API Tokens*, *Create Token*: the template *Edit
@@ -281,7 +281,7 @@ class from the `[[migrations]]` in `site/wrangler.toml`, and a later one changes
 **Apple.** Both need a membership of the [Apple Developer Program](https://developer.apple.com/programs/). In
 Xcode, *Settings*, *Accounts*, *Manage Certificates*, add a **Developer ID Application** certificate, then export it
 from Keychain Access as a `.p12` file with a password: `MACOS_CERTIFICATE` is the file in base64
-(`base64 -i developer-id.p12 | gh secret set MACOS_CERTIFICATE --repo devlato/claudius --env release`), and
+(`base64 -i developer-id.p12 | gh secret set MACOS_CERTIFICATE --repo ludwieapp/ludwie --env release`), and
 `MACOS_CERTIFICATE_PASSWORD` its password. For notarization, in [App Store Connect](https://appstoreconnect.apple.com),
 *Users and Access*, *Integrations*, *Team Keys*, make a key with the *Developer* role: `MACOS_NOTARY_KEY` is the text
 of the `.p8` file it downloads, `MACOS_NOTARY_KEY_ID` its key ID, and `MACOS_NOTARY_ISSUER` the issuer ID above the
@@ -292,17 +292,21 @@ notarize both, and staples the tickets to them, so the app opens without a warni
 access token (GitHub, *Settings*, *Developer settings*, *Fine-grained tokens*) for that repository only, with
 *Contents: Read and write*.
 
-**Release PRs.** `RELEASE_TOKEN` is a fine-grained token for `devlato/claudius` with *Contents* and *Pull requests:
+**Release PRs.** `RELEASE_TOKEN` is a fine-grained token for `ludwieapp/ludwie` with *Contents* and *Pull requests:
 Read and write*. A GitHub App token works as well.
 
 Fine-grained tokens expire, after a year at most. When one has, the job that uses it fails with a 401; make a new
 token and set the secret again.
 
 The repository settings that the release depends on (squash merges with the PR title, the ruleset that requires *ci
-ok* on `main`, the ones that keep `v*` tags from being moved or deleted and let only admins push `hotfix/*`
-branches, immutable releases, the three environments, and permission for workflows to open pull requests, which
-`release-pr.yml` needs without `RELEASE_TOKEN`) are made by `scripts/github-setup.sh`, once the repository exists,
-and again once it is public. Running it again is harmless. Two of its variables change how releases work:
+ok* on `main` through the merge queue, the ones that keep `v*` tags from being moved or deleted and let only admins
+push `hotfix/*` branches, immutable releases, the three environments, and permission for workflows to open pull
+requests, which `release-pr.yml` needs without `RELEASE_TOKEN`) are made by `scripts/github-setup.sh`. The
+organisation or the enterprise can forbid workflows to open pull requests in all of its repositories (*Policies*,
+*Actions*, *Workflow permissions*): the script then says so, and `release-pr.yml` needs `RELEASE_TOKEN` until that
+policy allows it. Run it once the repository exists, and again after it moves to another owner or plan. Running it
+again is harmless: it puts back any setting that moved away from what it says. Two of its variables change how
+releases work:
 
 - `RELEASE_REVIEWERS=devlato` makes every release wait for that person's approval before *publish* runs. Without it,
   merging a release PR releases.
