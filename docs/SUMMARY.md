@@ -148,4 +148,4 @@
 
 ---
 
-[Changelog](changelog.md)
+[What's new](changelog.md)

@@ -39,12 +39,28 @@ sorts the commits since the last tag into the sections of `CHANGELOG.md`:
 | `docs: a chapter on swing` | Documentation |
 | `refactor`, `test`, `build`, `ci`, `chore` | left out, unless breaking (`refactor!: ...`), which goes to Changed |
 
-Breaking changes are marked **Breaking:** in their section, and `(#123)` at the end of a title becomes a link to the
-pull request.
+Breaking changes are marked **Breaking:** in their section. The `(#123)` that GitHub adds at the end of a title is
+left out, because the people who read the notes cannot open the pull requests, and so are changes to the maintainers'
+private notes (`docs(private): ...`).
 
-Anything worth more than a line (what a release is about, how to update scripts that break) goes under
-`## [Unreleased]` in `CHANGELOG.md`, in the pull request that makes the change. The release keeps it at the top of
-its section and adds the generated entries under the headings of the same name.
+## Notes for people
+
+A release's notes start with a few short paragraphs for the people who use ludwie. They say what is new and what it
+lets people do, the biggest change first. Put them under `## [Unreleased]` in `CHANGELOG.md`, before any `###`
+heading. One `docs:` pull request adds them, and it merges before the next release starts
+([Twice a week](#twice-a-week)). Write them from the changes since the last release (`git log` from its tag) and the
+descriptions of their pull requests. Write for someone who makes music, not for an engineer: what they can do now and
+how it sounds, not how it works. Check them with `scripts/ste-lint.py` of the plain-English skill
+(`.claude/skills/asd-ste100`) before the pull request goes out. Some changes need people to act, such as a setting
+that moves or a script that breaks. Such a change also gets a line under `### Upgrading`, in the pull request that
+makes it.
+
+The release keeps what is under Unreleased at the top of its section and adds the generated lists under the headings
+of the same name. The GitHub release and the [What's new](../changelog.md) page show the paragraphs and headings
+people wrote first. They fold the lists away under **Every change in X.Y.Z**. A release without paragraphs shows its
+lists as they are, so missing paragraphs never stop a release. `cargo xtask docs` writes the What's new page from
+`CHANGELOG.md` each time it builds the book. The page starts at version 0.18.0 and leaves out the lists of changes to
+the docs, which the GitHub release keeps.
 
 ## Twice a week
 

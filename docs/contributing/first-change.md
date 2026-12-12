@@ -143,7 +143,8 @@ A maintainer reviews it against the checklist in [Code style and review](review.
 requested on the branch are pushed as new commits; the pull request is squash-merged with its title, so the history on
 `main` stays one line per change. You never touch the version or the released sections of `CHANGELOG.md`: the release
 process writes the changelog from the titles ([Releasing](releasing.md)). A note that needs more than the title, such
-as an upgrade step, goes under `## [Unreleased]` in the same pull request.
+as an upgrade step, goes under `## [Unreleased]` in the same pull request
+([Notes for people](releasing.md#notes-for-people)).
 
 ## A genre tweak
 
